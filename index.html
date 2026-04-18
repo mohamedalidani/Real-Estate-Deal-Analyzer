@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real Estate Deal Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Instant 70% Rule Calculator</p>
+        <h1>Real Estate Deal Analyzer</h1>
+        <p class="subhead">Enter the basics, see offers and ROI update as you type. Export, save, and share right away.</p>
+        <div class="hero-actions">
+          <button id="exportBtn" class="ghost">Export PDF</button>
+          <button id="saveBtn" class="solid">Save Deal</button>
+        </div>
+      </div>
+      <div class="hero-stat">
+        <p class="label">Live ROI</p>
+        <p id="roiBadge" class="stat">0%</p>
+        <p class="microcopy">Updates from your inputs below.</p>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card form-card">
+        <div class="card-header">
+          <h2>Inputs</h2>
+          <p>All numbers are in USD. Negative numbers are blocked.</p>
+        </div>
+        <div class="inputs">
+          <div class="field">
+            <label for="purchase">Purchase Price</label>
+            <div class="input-wrap">
+              <span class="prefix">$</span>
+              <input id="purchase" type="number" min="0" step="1000" placeholder="150000">
+            </div>
+            <small class="hint" id="purchaseHint"></small>
+          </div>
+          <div class="field">
+            <label for="repairs">Estimated Repair Costs</label>
+            <div class="input-wrap">
+              <span class="prefix">$</span>
+              <input id="repairs" type="number" min="0" step="500" placeholder="35000">
+            </div>
+            <small class="hint" id="repairsHint"></small>
+          </div>
+          <div class="field">
+            <label for="arv">After Repair Value (ARV)</label>
+            <div class="input-wrap">
+              <span class="prefix">$</span>
+              <input id="arv" type="number" min="0" step="1000" placeholder="250000">
+            </div>
+            <small class="hint" id="arvHint"></small>
+          </div>
+          <div class="field">
+            <label for="wholesale">Wholesale Fee</label>
+            <div class="input-wrap">
+              <span class="prefix">$</span>
+              <input id="wholesale" type="number" min="0" step="500" placeholder="10000">
+            </div>
+            <small class="hint" id="wholesaleHint"></small>
+          </div>
+          <div class="field">
+            <label for="holding">Holding Costs</label>
+            <div class="input-wrap">
+              <span class="prefix">$</span>
+              <input id="holding" type="number" min="0" step="250" placeholder="8000">
+            </div>
+            <small class="hint" id="holdingHint"></small>
+          </div>
+          <div class="field">
+            <label for="closing">Closing Costs</label>
+            <div class="input-wrap">
+              <span class="prefix">$</span>
+              <input id="closing" type="number" min="0" step="250" placeholder="6000">
+            </div>
+            <small class="hint" id="closingHint"></small>
+          </div>
+        </div>
+      </section>
+
+      <section class="card results-card">
+        <div class="card-header">
+          <h2>Results</h2>
+          <p>Live dashboard of your deal at a glance.</p>
+        </div>
+        <div class="results-grid">
+          <div class="pill">
+            <p class="label">Maximum Allowable Offer</p>
+            <p id="mao" class="value">$0</p>
+            <p class="small">(ARV × 70%) − Repairs − Holding − Closing − Wholesale</p>
+          </div>
+          <div class="pill">
+            <p class="label">Investor Price</p>
+            <p id="investorPrice" class="value">$0</p>
+            <p class="small">What an investor can pay to hit the 70% rule.</p>
+          </div>
+          <div class="pill">
+            <p class="label">Total Investment</p>
+            <p id="total" class="value">$0</p>
+            <p class="small">Purchase + Repairs + Holding + Closing + Wholesale</p>
+          </div>
+          <div class="pill">
+            <p class="label">Estimated Profit</p>
+            <p id="profit" class="value">$0</p>
+            <p class="small">ARV − Total Investment</p>
+          </div>
+          <div class="pill">
+            <p class="label">Return on Investment</p>
+            <p id="roi" class="value">0%</p>
+            <p class="small">Profit ÷ Total Investment</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card chart-card">
+        <div class="card-header">
+          <h2>Profit Breakdown</h2>
+          <p>Quick visual of where the money goes.</p>
+        </div>
+        <div class="bar-chart" id="barChart">
+          <div class="bar" id="segmentPurchase"><span>Purchase</span></div>
+          <div class="bar" id="segmentRepairs"><span>Repairs</span></div>
+          <div class="bar" id="segmentHolding"><span>Holding</span></div>
+          <div class="bar" id="segmentClosing"><span>Closing</span></div>
+          <div class="bar profit" id="segmentProfit"><span>Profit</span></div>
+        </div>
+      </section>
+
+      <section class="card formulas-card">
+        <div class="card-header">
+          <h2>Formulas</h2>
+          <p>Transparency for quick sanity checks.</p>
+        </div>
+        <ul class="formula-list">
+          <li><strong>Investor Price</strong> = (ARV × 0.70) − Repairs − Holding − Closing</li>
+          <li><strong>Maximum Allowable Offer</strong> = Investor Price − Wholesale Fee</li>
+          <li><strong>Total Investment</strong> = Purchase + Repairs + Holding + Closing + Wholesale Fee</li>
+          <li><strong>Estimated Profit</strong> = ARV − Total Investment</li>
+          <li><strong>ROI</strong> = (Estimated Profit ÷ Total Investment) × 100</li>
+        </ul>
+      </section>
+
+      <section class="card saves-card">
+        <div class="card-header">
+          <h2>Saved Deals</h2>
+          <p>Keep quick snapshots to revisit.</p>
+        </div>
+        <table class="saved-table" aria-label="Saved deals table">
+          <thead>
+            <tr>
+              <th>Label</th>
+              <th>MAO</th>
+              <th>Profit</th>
+              <th>ROI</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="savedBody"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
